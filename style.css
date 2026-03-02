@@ -1,0 +1,256 @@
+/* ══════════════════════════════════════════════
+   style.css – Liste de Tâches Évoluée (MVC)
+   ══════════════════════════════════════════════ */
+
+/* ── Variables globales ── */
+:root {
+  --color-bg: #f4f6fb;
+  --color-card: #ffffff;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #3730a3;
+  --color-border: #e2e8f0;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+
+  /* Couleurs des catégories */
+  --color-travail: #ef4444;   /* rouge */
+  --color-maison: #3b82f6;    /* bleu  */
+  --color-divers: #22c55e;    /* vert  */
+
+  --radius: 10px;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+/* ── Conteneur principal ── */
+.app-container {
+  width: 100%;
+  max-width: 640px;
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: var(--color-primary);
+  letter-spacing: -0.5px;
+}
+
+/* ── Formulaire d'ajout ── */
+.task-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.task-form input[type="text"] {
+  flex: 1 1 200px;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.task-form input[type="text"]:focus {
+  border-color: var(--color-primary);
+}
+
+.task-form select {
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.task-form button[type="submit"] {
+  padding: 0.6rem 1.2rem;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.task-form button[type="submit"]:hover {
+  background: var(--color-primary-hover);
+}
+
+.task-form button[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+/* ── Barre de filtres ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.filter-btn {
+  padding: 0.3rem 0.8rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  background: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-btn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* ── Liste des tâches ── */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ── Élément de tâche ── */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border-left: 5px solid currentColor;
+  background: var(--color-bg);
+  transition: transform 0.15s, box-shadow 0.15s;
+  animation: slideIn 0.25s ease;
+}
+
+.task-item:hover {
+  transform: translateX(3px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* Couleur de la bordure gauche selon le renderer injecté via data-category */
+.task-item[data-category="travail"] { border-left-color: var(--color-travail); }
+.task-item[data-category="maison"]  { border-left-color: var(--color-maison);  }
+.task-item[data-category="divers"]  { border-left-color: var(--color-divers);  }
+
+/* Badge de catégorie */
+.task-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  flex-shrink: 0;
+}
+
+.task-item[data-category="travail"] .task-badge {
+  background: #fef2f2;
+  color: var(--color-travail);
+}
+.task-item[data-category="maison"] .task-badge {
+  background: #eff6ff;
+  color: var(--color-maison);
+}
+.task-item[data-category="divers"] .task-badge {
+  background: #f0fdf4;
+  color: var(--color-divers);
+}
+
+/* Titre de la tâche */
+.task-title {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+/* Checkbox */
+.task-check {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+/* Bouton supprimer */
+.task-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--color-muted);
+  flex-shrink: 0;
+  transition: color 0.15s;
+  line-height: 1;
+}
+
+.task-delete:hover {
+  color: var(--color-travail);
+}
+
+/* ── Compteur ── */
+.task-count {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-align: right;
+}
+
+/* ── Message "liste vide" ── */
+.empty-message {
+  text-align: center;
+  color: var(--color-muted);
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+/* ── Animation d'entrée ── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

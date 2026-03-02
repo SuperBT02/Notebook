@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liste de Tâches Évoluée – MVC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <h1>📋 Gestionnaire de Tâches</h1>
+
+    <!-- ── Formulaire d'ajout ── -->
+    <form id="task-form" class="task-form">
+      <input
+        type="text"
+        id="task-title"
+        placeholder="Titre de la tâche…"
+        required
+        autocomplete="off"
+      />
+
+      <select id="task-category">
+        <option value="travail">💼 Travail</option>
+        <option value="maison">🏠 Maison</option>
+        <option value="divers">🌿 Divers</option>
+      </select>
+
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <!-- ── Filtres par catégorie ── -->
+    <div class="filter-bar">
+      <span>Filtrer :</span>
+      <button class="filter-btn active" data-filter="all">Toutes</button>
+      <button class="filter-btn" data-filter="travail">Travail</button>
+      <button class="filter-btn" data-filter="maison">Maison</button>
+      <button class="filter-btn" data-filter="divers">Divers</button>
+    </div>
+
+    <!-- ── Liste des tâches (rendue par TaskListView) ── -->
+    <ul id="task-list" class="task-list"></ul>
+
+    <!-- ── Compteur ── -->
+    <p id="task-count" class="task-count"></p>
+  </div>
+
+  <!-- Ordre de chargement : Model → View → Controller -->
+  <script type="module" src="model.js"></script>
+  <script type="module" src="view.js"></script>
+  <script type="module" src="controller.js"></script>
+
+</body>
+</html>
